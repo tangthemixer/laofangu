@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <title>老饭骨做饭技巧</title>
-<meta name="claude:search" content="中文做饭工具，有两个功能：像问 AI 一样随便问做饭问题，得到带用料、做法和视频链接的回答，还能追问；以及按食材或菜名搜索老饭骨菜谱（中英文都可以）。首页是一排可以左右翻看的菜谱录像带和一条年份时间线，米白底配钴蓝色。AI cooking assistant and recipe search that cites YouTube cooking videos.">
+<meta name="claude:search" content="中文做饭工具，有两个功能：像问 AI 一样随便问做饭问题，得到带用料、做法和视频链接的回答，还能追问；以及按食材或菜名搜索老饭骨菜谱（中英文都可以）。首页是一排可以左右翻看的菜谱录像带和一条年份时间线，米白底配钴蓝色，带菜品照片，可以切换中文和英文。AI cooking assistant and recipe search that cites YouTube cooking videos.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#e9e4da">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@900&display=swap">
+<link rel="preconnect" href="https://i.ytimg.com">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
   <h1><a href="#ask">老饭骨<span></span>做饭技巧</a></h1>
-  <nav aria-label="功能"><a href="#ask" id="nav-ask">智能问答</a><a href="#recipes" id="nav-recipes">全部菜谱</a><button type="button" id="ai-open">连接我的 AI</button></nav>
+  <nav aria-label="功能"><a href="#ask" id="nav-ask">智能问答</a><a href="#recipes" id="nav-recipes">全部菜谱</a><button type="button" id="ai-open">连接我的 AI</button><button type="button" id="lang" lang="en">English</button></nav>
 </header>
 <main>
   <section class="hero" aria-label="菜谱录像带">
@@ -37,7 +38,7 @@
     <div id="results"></div>
   </section>
 </main>
-<footer>个人整理的学习工具，不是老饭骨官方网站。智能问答由 AI 生成，可能出错，具体用量和步骤以视频为准。<a href="https://www.youtube.com/@LaoFanGu" target="_blank" rel="noopener">老饭骨 YouTube 频道</a></footer>
+<footer>个人整理的学习工具，不是老饭骨官方网站。智能问答由 AI 生成，可能出错，具体用量和步骤以视频为准。菜品照片来自老饭骨 YouTube 视频封面。<a href="https://www.youtube.com/@LaoFanGu" target="_blank" rel="noopener">老饭骨 YouTube 频道</a></footer>
 <dialog id="tape" aria-labelledby="tape-title"><div id="tape-body"></div><button type="button" id="tape-close">放回架子</button></dialog>
 <dialog id="settings" aria-labelledby="ai-title">
   <form id="ai-form">
@@ -60,6 +61,7 @@
 <script src="search.js"></script>
 <script src="ask.js"></script>
 <script src="ai.js"></script>
+<script src="lang.js"></script>
 <script src="shelf.js"></script>
 <script src="app.js"></script>
 </body>

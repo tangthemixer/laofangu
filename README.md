@@ -31,10 +31,16 @@
 | --- | --- |
 | 菜谱 | `videos/老饭骨_全集.md`，改好后运行 `npm run build` |
 | 视频字幕 | `videos/`，格式见 [videos/README.md](videos/README.md)，放好后运行 `npm run build` |
-| 英文菜名 | `data/english.json` |
+| 英文菜名 | `data/english.json`，改好后运行 `npm run build` |
+| 英文做法 | `data/en.js`（机器翻译，键是“视频编号\|菜名”） |
+| 界面文字的英文 | `lang.js` |
 | 技巧 | `data/skills.js` |
 
 也可以直接把资料发给 Claude，让它来加。
+
+## 照片
+
+菜品照片直接引用 YouTube 上对应视频的封面图，没有存进仓库。断网或在 Claude 里打开时，会改用手绘封面。
 
 ## 开发
 

@@ -36,7 +36,7 @@
     if (!f) cache.set(r, (f = {
       name: norm([r.name, ...r.versions.map(v => v.name)].join(" ")), main: new Set(r.main), has: new Set(r.has), cat: r.cat,
       use: norm(r.versions.map(v => v.use || "").join(" ")),
-      en: new Set(words((r.en || "") + " " + (CAT_EN[r.cat] || "") + " " + r.main.map(t => EN[t] || "").join(" "))), en2: new Set(words(r.has.map(t => EN[t] || "").join(" "))),
+      en: new Set(words((r.en || "") + " " + (CAT_EN[r.cat] || ""))),
     }));
     return f;
   }
@@ -47,7 +47,14 @@
     if (f.cat === t || (t.length > 1 && f.cat.includes(t))) return 3;
     return zhHas(f.name, t) ? 4 : t.length > 1 && zhHas(f.use, t) ? 1 : 0;
   }
-  const fitEn = (f, w) => f.en.has(w) ? 3 : f.en2.has(w) ? 1 : 0;
+  // 英文也一样：chicken 看食材标签，不会带出只用了鸡汤的菜（Chicken Broth…）
+  const FOOD_WORDS = new Map();
+  for (const [tag, ws] of Object.entries(EN)) for (const w of words(ws)) FOOD_WORDS.set(w, [...(FOOD_WORDS.get(w) || []), tag]);
+  const fitEn = (f, w) => {
+    const tags = FOOD_WORDS.get(w);
+    if (tags) return tags.some(x => f.main.has(x)) ? (f.en.has(w) ? 4 : 3) : tags.some(x => f.has.has(x)) ? 1 : 0;
+    return f.en.has(w) ? 3 : 0;
+  };
 
   function searchRecipes(list, query) {
     const q = norm(query);

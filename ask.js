@@ -92,7 +92,7 @@ ${earlier.length ? "之前问过：" + earlier.slice(-3).join(" / ") + "\n" : ""
 
   // 把回答转成网页；先转义，AI 的文字不会被当成代码
   function renderAnswer(text, sources) {
-    const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(CITE, (_, ns) => ns.split(/[,，、]/).map(Number).filter(n => sources[n - 1]).map(n => `<a class="cite" href="${esc(L.videoUrl(sources[n - 1].videos[0]))}" target="_blank" rel="noopener" aria-label="视频来源 ${n}">${n}</a>`).join(""));
+    const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(CITE, (_, ns) => ns.split(/[,，、]/).map(Number).filter(n => sources[n - 1]).map(n => `<a class="cite" href="${esc(L.videoUrl(sources[n - 1].videos[0]))}" target="_blank" rel="noopener" aria-label="${root.LANG ? root.LANG.t("视频来源 {0}", n) : n}">${n}</a>`).join(""));
     let html = "", open = "";
     const close = () => { if (open) html += `</${open}>`; open = ""; };
     for (const raw of text.split("\n")) {

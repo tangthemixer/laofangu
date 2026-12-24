@@ -23,14 +23,16 @@
   const day = d => { const [y, m, n] = d.split("-").map(Number); return y + (m - 1) / 12 + (n - 1) / 372; };
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
-  function create({ stage, range, dot, onChange, onOpen }) {
+  function create({ stage, range, dot, onChange, onOpen, name, t, photo }) {
     let list = [], at = 0, W = 230, H = 344;
     const els = new Map();
     function tape(r) {
-      const c = skin(r), e = document.createElement("div"), n = [...r.name].length;
-      e.className = "tape"; e.style.cssText = `--b:${c[0]};--i:${c[1]};--s:${c[2]}`;
-      const spine = `<b style="font-size:${n > 8 ? 17 : n > 5 ? 21 : 25}px">${esc(r.name)}</b><i>菜谱</i>`;
-      e.innerHTML = `<div class="cover"><small>老味道 · ${esc(r.cat)}</small><strong style="font-size:${n > 8 ? 25 : n > 5 ? 31 : n > 4 ? 37 : 44}px">${esc(r.name)}</strong>${art(r, c)}<span>${r.versions[0].date.slice(0, 4)}</span><i>菜谱</i></div><div class="spine l"><em></em>${spine}</div><div class="spine r"><em></em>${spine}</div>`;
+      const c = skin(r), e = document.createElement("div"), label = name(r), n = [...label].length, zh = /[\u3400-\u9fff]/.test(label);
+      const pic = photo(r.versions[0].id);
+      e.className = "tape" + (pic ? " pic" : "") + (zh ? "" : " en"); e.style.cssText = `--b:${c[0]};--i:${c[1]};--s:${c[2]}`;
+      const big = zh ? (n > 8 ? .115 : n > 5 ? .135 : n > 4 ? .16 : .195) : n > 34 ? .08 : n > 22 ? .095 : n > 14 ? .11 : .13, thin = zh ? (n > 8 ? 17 : n > 5 ? 21 : 25) : n > 26 ? 13 : n > 18 ? 15 : 18;
+      const spine = `<b style="font-size:${thin}px">${esc(label)}</b><i>${esc(t("菜谱"))}</i>`;
+      e.innerHTML = `<div class="cover"><small>${esc(t("老味道"))} · ${esc(t(r.cat))}</small><strong style="font-size:calc(var(--w)*${big})">${esc(label)}</strong>${pic}${art(r, c)}<span>${r.versions[0].date.slice(0, 4)}</span><i>${esc(t("菜谱"))}</i></div><div class="spine l"><em></em>${spine}</div><div class="spine r"><em></em>${spine}</div>`;
       return e;
     }
     // 第 d 盘带子的位置：越远越小、越密
@@ -55,7 +57,7 @@
       if (!list.length) return;
       at = Math.max(0, Math.min(list.length - 1, k)); draw();
       const t = day(list[at].versions[0].date);
-      range.value = t; range.setAttribute("aria-valuetext", list[at].versions[0].date + " " + list[at].name);
+      range.value = t; range.setAttribute("aria-valuetext", list[at].versions[0].date + " " + name(list[at]));
       dot.style.left = (t - YEARS[0]) / (YEARS[1] - YEARS[0]) * 100 + "%";
       onChange(list[at], at, list.length, quiet);
     }
@@ -92,7 +94,8 @@
     range.addEventListener("input", () => { let b = 0; list.forEach((r, k) => { if (Math.abs(day(r.versions[0].date) - range.value) < Math.abs(day(list[b].versions[0].date) - range.value)) b = k; }); go(b); });
     range.addEventListener("keydown", e => { const s = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key]; if (s) { e.preventDefault(); go(at + s); } });
     const ro = new ResizeObserver(size); ro.observe(stage); size();
-    return { show, step: n => go(at + n), current: () => list[at] };
+    const refresh = () => { for (const e of els.values()) e.remove(); els.clear(); };
+    return { show, refresh, step: n => go(at + n), current: () => list[at] };
   }
   root.SHELF = { create, YEARS };
 })(this);

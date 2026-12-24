@@ -1,0 +1,47 @@
+/* 颜色取自老搪瓷盘：蓝边、白底、红字 */
+:root{color-scheme:light dark;--bg:light-dark(#fdfdf9,#0c1531);--ink:light-dark(#14204a,#eef1fb);--soft:light-dark(#525c80,#b3bde0);--line:light-dark(#c9d1ea,#2c3a70);--blue:light-dark(#1d3fa8,#1a378f);--link:light-dark(#1d3fa8,#9db6ff);--red:light-dark(#cf2a18,#e2402d);--tint:light-dark(#e8edfb,#16224d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:auto;padding-inline:max(4vw,16px)}
+header{background:var(--blue);color:#fff;position:relative;overflow:hidden;padding-block:clamp(28px,5vw,60px)}
+header .wrap{position:relative}
+h1{font-size:clamp(34px,6vw,54px);font-weight:900;line-height:1.1;margin:0 0 24px}
+.plate{position:absolute;width:clamp(300px,42vw,520px);right:max(-90px,calc(50vw - 660px));top:50%;translate:0 -50%}
+nav{display:flex;gap:24px;margin-bottom:20px}
+nav a{color:#fff;text-decoration:none;font-size:18px;font-weight:500;padding:8px 0;min-height:44px;border-bottom:4px solid transparent;opacity:.85}
+nav a[aria-current]{border-color:#fff;font-weight:700;opacity:1}
+form,.chips{max-width:min(600px,56vw)}
+label{display:block;margin-bottom:8px}
+.field{display:flex;background:#fff;border-radius:10px;padding:5px}
+input{flex:1;border:0;background:none;color:#14204a;font:inherit;font-size:18px;padding:10px 12px;outline:0}
+input::placeholder{color:#626b8a}
+.field:focus-within{outline:3px solid #ffd257;outline-offset:2px}
+button{font:inherit;cursor:pointer;border:0;min-height:44px}
+#go{background:#cf2a18;color:#fff;font-weight:700;border-radius:7px;padding:0 24px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips button{background:#122c80;color:#fff;border-radius:22px;padding:6px 16px;font-size:15px;text-align:left}
+.chips button:hover{background:#0d2263}
+:is(a,button):focus-visible{outline:3px solid #ffd257;outline-offset:2px}
+main{padding-block:28px 56px;min-height:40vh}
+#count{margin:0 0 16px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 32px}
+article{border-top:2px solid var(--line);padding:18px 0 22px}
+h2{font-size:22px;font-weight:700;line-height:1.3;margin:0}
+.en{color:var(--soft);font-size:14px;margin:2px 0 0}
+article p.note{margin:8px 0}
+.tags{color:var(--soft);font-size:14px;margin:0 0 6px}
+.video{display:flex;align-items:center;gap:10px;color:var(--link);min-height:44px;padding:6px 0;line-height:1.4;text-underline-offset:4px;text-decoration-thickness:1px}
+.video svg{flex:none;width:26px;height:26px}
+details{margin-top:4px}summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:500}
+details :is(ul,ol){margin:0 0 12px;padding-left:22px}
+.answer{background:var(--tint);border:0;border-radius:14px;padding:clamp(20px,3vw,32px);margin-bottom:32px}
+.answer h2{font-size:clamp(24px,3.4vw,32px)}
+.answer .note{font-size:18px;max-width:40em}
+.answer .video:first-of-type{display:inline-flex;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border-radius:10px;padding:10px 20px 10px 14px;margin-top:8px}
+.answer .video:first-of-type svg{--red:#fff;--tri:#cf2a18}
+h3{font-size:18px;margin:0 0 12px}
+.empty{max-width:36em}
+footer{background:var(--tint);color:var(--soft);font-size:14px;padding-block:24px}
+footer a{color:var(--link);display:inline-block;margin-left:8px}
+@media(max-width:640px){form,.chips{max-width:none}.plate{width:210px;top:0;right:-84px;translate:0 -44px}h1{max-width:5.2em}#go{padding:0 18px}}

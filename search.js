@@ -70,6 +70,6 @@
 
   const videoUrl = v => "https://www.youtube.com/watch?v=" + encodeURIComponent(v[0]) + (v[2] ? "&t=" + Math.floor(v[2]) + "s" : "");
   const channelSearch = q => "https://www.youtube.com/@LaoFanGu/search?query=" + encodeURIComponent(q);
-  const api = { searchRecipes, askSkills, videoUrl, channelSearch };
+  const api = { EN, ENSTOP, norm, words, isZh, QSTOP, searchRecipes, askSkills, videoUrl, channelSearch };
   if (typeof module !== "undefined") module.exports = api; else root.LFG = api;
 })(this);

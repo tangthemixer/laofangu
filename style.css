@@ -1,6 +1,7 @@
 /* 颜色取自老搪瓷盘：蓝边、白底、红字 */
 :root{color-scheme:light dark;--bg:light-dark(#fdfdf9,#0c1531);--ink:light-dark(#14204a,#eef1fb);--soft:light-dark(#525c80,#b3bde0);--line:light-dark(#c9d1ea,#2c3a70);--blue:light-dark(#1d3fa8,#1a378f);--link:light-dark(#1d3fa8,#9db6ff);--red:light-dark(#cf2a18,#e2402d);--tint:light-dark(#e8edfb,#16224d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
 .wrap{max-width:1180px;margin:auto;padding-inline:max(4vw,16px)}
@@ -35,11 +36,19 @@ article p.note{margin:8px 0}
 .video svg{flex:none;width:26px;height:26px}
 details{margin-top:4px}summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:500}
 details :is(ul,ol){margin:0 0 12px;padding-left:22px}
-.answer{background:var(--tint);border:0;border-radius:14px;padding:clamp(20px,3vw,32px);margin-bottom:32px}
-.answer h2{font-size:clamp(24px,3.4vw,32px)}
-.answer .note{font-size:18px;max-width:40em}
-.answer .video:first-of-type{display:inline-flex;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border-radius:10px;padding:10px 20px 10px 14px;margin-top:8px}
-.answer .video:first-of-type svg{--red:#fff;--tri:#cf2a18}
+.qa{max-width:760px;padding-bottom:28px;margin-bottom:28px;border-bottom:2px solid var(--line)}
+.qa>h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:16px}
+.qa :is(p,li){font-size:17px;max-width:42em}
+.qa :is(ul,ol){padding-left:24px;margin:0 0 16px}
+.qa li{margin-bottom:6px}
+.qa h3{margin:24px 0 8px}
+.cite{display:inline-block;min-width:22px;padding:0 6px;margin:0 2px;border-radius:11px;background:var(--tint);color:var(--link);font-size:13px;font-weight:700;line-height:22px;text-align:center;text-decoration:none;vertical-align:2px}
+.busy{color:var(--soft)}
+.notice{background:var(--tint);border-radius:10px;padding:12px 16px}
+.plain{background:var(--tint);color:var(--ink);border-radius:22px;padding:6px 20px}
+#more{max-width:760px}
+#more .field{border:2px solid var(--line)}
+#more button{background:var(--blue);color:#fff;font-weight:700;border-radius:7px;padding:0 20px;flex:none}
 h3{font-size:18px;margin:0 0 12px}
 .empty{max-width:36em}
 footer{background:var(--tint);color:var(--soft);font-size:14px;padding-block:24px}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>老饭骨做饭技巧</title>
-<meta name="claude:search" content="中文做饭工具，有两个功能：按食材或菜名搜索老饭骨菜谱（中英文都可以），以及用一句话提问做饭技巧，得到要点和对应的教学视频链接。蓝边搪瓷盘风格。Recipe search and cooking tips finder that links to YouTube cooking videos.">
+<meta name="claude:search" content="中文做饭工具，有两个功能：像问 AI 一样随便问做饭问题，得到带用料、做法和视频链接的回答，还能追问；以及按食材或菜名搜索老饭骨菜谱（中英文都可以）。蓝边搪瓷盘风格。AI cooking assistant and recipe search that cites YouTube cooking videos.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -24,8 +24,8 @@
   <div class="wrap">
     <h1>老饭骨做饭技巧</h1>
     <nav aria-label="功能">
+      <a href="#ask" id="tab-ask">智能问答</a>
       <a href="#recipes" id="tab-recipes">菜谱搜索</a>
-      <a href="#skills" id="tab-skills">做饭技巧问答</a>
     </nav>
     <form id="form" role="search">
       <label for="q" id="label">想做什么菜？</label>
@@ -38,10 +38,12 @@
   <p id="count" role="status"></p>
   <div id="results"></div>
 </main>
-<footer><div class="wrap">个人整理的学习工具，不是老饭骨官方网站。要点根据视频简介整理，具体用量和步骤以视频为准。<a href="https://www.youtube.com/@LaoFanGu" target="_blank" rel="noopener">老饭骨 YouTube 频道</a></div></footer>
+<footer><div class="wrap">个人整理的学习工具，不是老饭骨官方网站。智能问答由 AI 生成，可能出错，具体用量和步骤以视频为准。<a href="https://www.youtube.com/@LaoFanGu" target="_blank" rel="noopener">老饭骨 YouTube 频道</a></div></footer>
 <script src="data/recipes.js"></script>
 <script src="data/skills.js"></script>
+<script src="data/library.js"></script>
 <script src="search.js"></script>
+<script src="ask.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

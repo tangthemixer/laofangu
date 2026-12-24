@@ -55,8 +55,8 @@ input::placeholder{color:#80594a;opacity:1}
 .veg{flex:none;width:clamp(110px,12vw,160px);margin-top:30px;rotate:5deg;filter:drop-shadow(0 4px 5px #2f150d4d)}
 
 /* 分类标签 */
-nav{position:absolute;left:100%;top:36px;display:grid;gap:6px;width:96px}
-nav a{display:flex;align-items:center;min-height:46px;padding:4px 10px 4px 14px;background:#f0c66b;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;border-radius:0 10px 10px 0;box-shadow:inset 10px 0 10px -8px #2f150d66;transition:translate .2s;translate:-8px 0}
+nav{position:absolute;left:100%;top:32px;display:grid;gap:5px;width:96px}
+nav a{display:flex;align-items:center;min-height:44px;padding:4px 10px 4px 14px;background:#f0c66b;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;border-radius:0 10px 10px 0;box-shadow:inset 10px 0 10px -8px #2f150d66;transition:translate .2s;translate:-8px 0}
 nav a:nth-child(4n+2){background:#f3a9ad}nav a:nth-child(4n+3){background:#cfe0a8}nav a:nth-child(4n){background:#e9945c}
 nav a:hover{translate:-2px 0}
 nav a[aria-current]{translate:0 0;background:var(--red);color:#fff;font-weight:700}
@@ -65,12 +65,20 @@ nav a[aria-current]{translate:0 0;background:var(--red);color:#fff;font-weight:7
 #count{font-size:30px;line-height:1.2;margin:0 0 20px;padding-right:90px;min-height:36px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));gap:18px}
 article{background:var(--paper);padding:18px 20px 14px;box-shadow:0 1px 2px #2f150d33,0 5px 12px #2f150d1f}
+/* 展开做法时，卡片占满整行，方便边做边看 */
+.grid{align-items:start}.grid article:has(details[open]){grid-column:1/-1}
 h2{font-size:29px;line-height:1.2;margin:0}
 article.tip h2{font-size:25px}
 .en,.tags{color:var(--soft);font-size:14px;margin:2px 0 0}
 article p.note-text{margin:8px 0}
 .video{display:flex;align-items:center;gap:10px;min-height:44px;padding:5px 0;line-height:1.4;text-decoration-thickness:1px}
 .video svg{flex:none;width:26px;height:26px}
+.thin{color:var(--soft);font-size:15px;margin:8px 0 0}
+h4{margin:10px 0 4px;font-size:16px}
+body article details p{margin:0 0 12px}
+article details li{margin-bottom:4px}
+.more{border-top:2px dashed var(--line)}
+.wide{display:block;margin:24px auto 0;background:var(--paper);min-width:240px}
 details{margin-top:4px}summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:500}
 details :is(ul,ol){margin:0 0 12px;padding-left:22px}
 .empty{background:var(--paper);padding:18px 22px;box-shadow:var(--lift)}

@@ -2,7 +2,7 @@
   "name": "laofangu",
   "private": true,
   "scripts": {
-    "build": "node tools/build-library.js",
+    "build": "node tools/build-recipes.js && node tools/build-library.js",
     "test": "node --test tests/*.test.js"
   },
   "devDependencies": {

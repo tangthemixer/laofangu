@@ -9,24 +9,41 @@ ask: { label: "做饭的事，随便问", hint: "例如：肉丝怎么炒才嫩�
   const typed = { recipes: "", ask: "" };
   let view = "ask", cat = null;
   // 活页夹的标签：[网址里的名字, 标签文字, 菜谱分类]
-  const TABS = [["ask", "智能问答"], ["recipes", "全部菜谱"], ["chicken", "鸡", "鸡"], ["pork", "猪肉", "猪肉"], ["beef-lamb", "牛羊肉", "牛羊肉"], ["seafood", "鱼虾", "鱼虾"], ["tofu-veg", "豆腐蔬菜", "豆腐蔬菜"], ["egg", "鸡蛋", "鸡蛋"], ["staple", "主食", "主食"], ["sauce", "汤和酱", "汤和酱"]];
+  const TABS = [["ask", "智能问答"], ["recipes", "全部菜谱"], ["poultry", "鸡鸭鹅", "鸡鸭鹅"], ["pork", "猪肉", "猪肉"], ["beef-lamb", "牛羊肉", "牛羊肉"], ["seafood", "鱼虾海鲜", "鱼虾海鲜"], ["egg-tofu", "蛋和豆腐", "蛋和豆腐"], ["vegetables", "蔬菜", "蔬菜"], ["staple", "主食", "主食"], ["soup-sauce", "汤和酱", "汤和酱"], ["dessert", "点心甜品", "点心甜品"]];
 
   const icon = '<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="var(--red)"/><path d="M10 7.5v11l9-5.5z" fill="var(--tri,#fff)"/></svg>';
   const link = (href, text) => `<a class="video" href="${esc(href)}" target="_blank" rel="noopener">${icon}<span>${esc(text)}</span></a>`;
   const videos = x => x.videos.map(v => link(videoUrl(v), v[1])).join("");
   const list = (tag, a) => `<${tag}>${a.map(i => `<li>${esc(i)}</li>`).join("")}</${tag}>`;
 
-  const recipeCard = r => `<article><h2>${esc(r.name)}</h2><p class="en" lang="en">${esc(r.en)}</p><p class="note-text">${esc(r.note)}</p><p class="tags">${r.tags.map(esc).join("、")}</p>${videos(r)}${
-    r.ingredients || r.steps ? `<details><summary>用料和步骤</summary>${r.ingredients ? list("ul", r.ingredients) : ""}${r.steps ? list("ol", r.steps) : ""}</details>` : ""}</article>`;
+  // 一道菜的一个版本：用料、步骤、要点收在折叠里，视频链接在外面
+  function version(v, dish) {
+    const label = (v.name === dish ? "" : v.name + " · ") + v.date;
+    const has = v.use || v.steps;
+    return link(videoUrl([v.id]), label) + (has || v.tips ? `<details><summary>${v.steps ? "用料和做法" : v.use ? "用料" : "视频简介"}</summary>${
+      v.use ? `<h4>用料</h4>${list("ul", v.use.split(/[；;]/).map(x => x.trim()).filter(Boolean))}` : ""}${v.steps ? `<h4>做法</h4>${list("ol", v.steps)}` : ""}${v.tips ? `<h4>要点</h4><p>${esc(v.tips)}</p>` : ""}</details>` : "");
+  }
+  function recipeCard(r) {
+    const full = r.versions.filter(v => v.full), first = full.length ? full.slice(0, 1) : r.versions.slice(0, 1), rest = r.versions.filter(v => !first.includes(v));
+    return `<article><h2>${esc(r.name)}</h2>${r.en ? `<p class="en" lang="en">${esc(r.en)}</p>` : ""}<p class="tags">${[...r.main, ...r.has].slice(0, 6).map(esc).join("、")}</p>${
+      full.length ? "" : `<p class="thin">这道菜的文字资料还不全，请看视频。</p>`}${first.map(v => version(v, r.name)).join("")}${
+      rest.length ? `<details class="more"><summary>另外 ${rest.length} 个版本</summary>${rest.map(v => version(v, r.name)).join("")}</details>` : ""}</article>`;
+  }
   const skillCard = s => `<article class="tip"><h2>${esc(s.q)}</h2><p class="note-text">${esc(s.a)}</p>${videos(s)}</article>`;
   const grid = html => `<div class="grid">${html}</div>`;
   const onChannel = q => link(channelSearch(q), `去老饭骨频道搜索“${q}”`);
 
+  // 菜很多，一次只显示一部分
+  const PAGE = 40;
+  let shown = PAGE, lastKey = "";
   function render() {
+    const key = view + cat + typed.recipes;
+    if (key !== lastKey) { shown = PAGE; lastKey = key; }
     if (view === "ask") return renderTalk();
     const q = typed.recipes.trim(), found = searchRecipes(window.RECIPES, q).filter(r => q || !cat || r.cat === cat);
     $("count").textContent = !q ? `${cat || "一共"} ${found.length} 道菜` : found.length ? `“${q}”找到 ${found.length} 道菜` : `还没有收录“${q}”`;
-    $("results").innerHTML = found.length ? grid(found.map(recipeCard).join("")) : `<div class="empty"><p>换一个食材试试，或者直接去频道里找。</p>${onChannel(q)}</div>`;
+    const page = found.slice(0, shown);
+    $("results").innerHTML = found.length ? grid(page.map(recipeCard).join("")) + (found.length > shown ? `<button type="button" class="plain wide" data-next>再看 ${Math.min(PAGE, found.length - shown)} 道（还有 ${found.length - shown} 道）</button>` : "") : `<div class="empty"><p>换一个食材试试，或者直接去频道里找。</p>${onChannel(q)}</div>`;
   }
 
   // ---------- 智能问答 ----------
@@ -53,12 +70,12 @@ ask: { label: "做饭的事，随便问", hint: "例如：肉丝怎么炒才嫩�
   };
   const OFF = ["not_granted", "sampling_disabled", "not_declared", "capability_disabled", "capability_removed"];
 
-  const find = queries => retrieve(index ||= buildIndex(window.RECIPES, window.SKILLS, window.LIBRARY), queries);
+  const find = queries => retrieve(index ||= buildIndex(window.RECIPES, window.SKILLS, window.LIBRARY, window.NOTES), queries);
 
   // 不连接也能用：把规则、资料、视频链接和问题一起复制，粘贴到任何 AI
   function promptFor(q) {
     const src = [], lines = addSources(src, find([q]));
-    return `${RULES}\n8. 回答最后列出用到的视频链接。\n\n${questionTurn(q, lines)}\n\n编号对应的视频：\n${src.map((s, i) => `[${i + 1}] ${videoUrl(s.videos[0])}`).join("\n")}`;
+    return `${RULES}\n9. 回答最后列出用到的视频链接。\n\n${questionTurn(q, lines)}\n\n编号对应的视频：\n${src.map((s, i) => `[${i + 1}] ${videoUrl(s.videos[0])}`).join("\n")}`;
   }
 
   function answerHtml(it) {
@@ -78,7 +95,7 @@ ask: { label: "做饭的事，随便问", hint: "例如：肉丝怎么炒才嫩�
         if (seen.has(url)) return "";
         seen.add(url);
         const at = v[2] ? `（从 ${Math.floor(v[2] / 60)}:${String(Math.floor(v[2] % 60)).padStart(2, "0")} 开始）` : "";
-        return link(url, `${n}. ${src[n - 1].title === v[1] ? "" : src[n - 1].title + " "}${v[1]}${at}`);
+        return link(url, `${n}. ${src[n - 1].title === v[1] ? "" : src[n - 1].title + (/^\d{4}-/.test(v[1]) ? " · " : " ")}${v[1]}${at}`);
       }).join("");
     }
     return h;
@@ -167,6 +184,7 @@ ask: { label: "做饭的事，随便问", hint: "例如：肉丝怎么炒才嫩�
   // 回答在不断刷新，按下就停，不等松手
   for (const type of ["pointerdown", "click"]) $("results").addEventListener(type, e => { if (e.target.closest("[data-stop]")) ctl?.abort(); });
   $("results").addEventListener("click", async e => {
+    if (e.target.closest("[data-next]")) { const n = shown; shown += PAGE; render(); $("results").querySelectorAll(".grid > article")[n]?.querySelector("a")?.focus(); return; }
     if (e.target.closest("[data-settings]")) return openSettings();
     const b = e.target.closest("[data-copy]"); if (!b) return;
     try { await navigator.clipboard.writeText(promptFor(talk.items[+b.dataset.copy].q)); b.textContent = "已复制，去粘贴给你的 AI"; }

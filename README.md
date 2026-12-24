@@ -29,8 +29,9 @@
 
 | 想加什么 | 放在哪里 |
 | --- | --- |
-| 视频简介和字幕 | `videos/`，格式见 [videos/README.md](videos/README.md)，放好后运行 `npm run build` |
-| 菜谱 | `data/recipes.js` |
+| 菜谱 | `videos/老饭骨_全集.md`，改好后运行 `npm run build` |
+| 视频字幕 | `videos/`，格式见 [videos/README.md](videos/README.md)，放好后运行 `npm run build` |
+| 英文菜名 | `data/english.json` |
 | 技巧 | `data/skills.js` |
 
 也可以直接把资料发给 Claude，让它来加。
@@ -39,4 +40,4 @@
 
 `npm install` 安装工具，`npm test` 检查功能，`npm run build` 重新生成视频资料库。
 
-技巧要点根据视频简介和搜索摘要整理，没有逐个看完视频核对，用量和步骤以视频为准。这是个人整理的学习工具，不是老饭骨官方项目。
+菜谱和技巧根据视频简介和字幕整理，没有逐个看完视频核对，用量和步骤以视频为准。这是个人整理的学习工具，不是老饭骨官方项目。

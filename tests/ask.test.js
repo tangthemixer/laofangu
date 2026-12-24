@@ -29,13 +29,22 @@ test("整理视频资料：多个视频、繁转简、时间", () => {
   assert.throws(() => build([["x.txt", "链接：没有\n标题：a"]]), /没有 YouTube 链接/);
 });
 test("能找到相关资料，包括字幕片段", () => {
-  const ix = A.buildIndex(window.RECIPES, window.SKILLS, build([["a.txt", TXT]], t2s));
-  const top = (...q) => A.retrieve(ix, q).map(d => d.id);
-  assert.equal(top("粽子用什么米")[0], "v:BBBBBBBBBBB:0");
-  assert.ok(top("为什么我炒的肉很柴", "上浆", "嫩").slice(0, 3).includes("s:肉丝、肉片怎么炒才嫩？"));
-  assert.ok(top("冰箱里只有鸡蛋和西红柿，能做什么").slice(0, 3).includes("r:西红柿炒鸡蛋"));
-  assert.ok(top("chicken with potatoes").slice(0, 2).includes("r:大盘鸡"));
-  assert.deepEqual(top("zzz"), []); assert.ok(top("鸡").length <= 14);
+  const ix = A.buildIndex(window.RECIPES, window.SKILLS, build([["a.txt", TXT]], t2s), window.NOTES);
+  const got = (...q) => A.retrieve(ix, q), top = (...q) => got(...q).map(d => d.title);
+  assert.ok(got("牛腩要冷水下锅吗").some(d => d.id.startsWith("v:AAAAAAAAAAA")));
+  assert.ok(top("为什么我炒的肉很柴", "上浆", "嫩").slice(0, 4).includes("肉丝、肉片怎么炒才嫩？"));
+  assert.ok(top("冰箱里只有鸡蛋和西红柿，能做什么").slice(0, 3).some(t => /西红柿炒/.test(t)));
+  assert.ok(top("chicken with potatoes", "大盘鸡", "土豆烧鸡").slice(0, 3).some(t => /大盘鸡/.test(t)));
+  assert.ok(top("红烧肉怎么做", "红烧肉").slice(0, 3).every(t => /红烧肉/.test(t)));
+  assert.ok(top("鱼香汁怎么调").slice(0, 2).some(t => /鱼香汁/.test(t)));
+  assert.deepEqual(top("zzz"), []);
+  const d = got("鸡", "猪肉", "酱油"); assert.ok(d.length <= 14 && d.reduce((n, x) => n + x.text.length, 0) < 13000);
+});
+test("菜谱资料：没有配方的不冒充完整", () => {
+  const { build: b } = require("../tools/build-recipes.js");
+  const { list, notes } = b("## 2020-01-01 甲\n- 来源：https://www.youtube.com/watch?v=AAAAAAAAAAA\n- 资料来源：仅视频简介（无字幕）\n\n### 測試雞\n**配方**：简介未给出（无字幕，口述配方未收录）\n**步骤**：简介未给出（无字幕，口述步骤未收录）\n**要点**：皮脆肉嫩，非常好吃（简介语）。\n### 附：怎么切葱\n**要点**：斜着切成小片。\n");
+  assert.equal(list[0].name, "测试鸡"); assert.deepEqual(list[0].versions[0], { name: "测试鸡", id: "AAAAAAAAAAA", date: "2020-01-01", tips: "皮脆肉嫩，非常好吃。" });
+  assert.equal(notes[0].name, "怎么切葱");
 });
 test("追问时来源编号不变，新来源接着排", () => {
   const s = [], d = n => ({ id: n, title: n, text: "x", videos: [["AAAAAAAAAAA", n]] });

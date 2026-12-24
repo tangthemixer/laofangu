@@ -22,3 +22,7 @@
 - 从 YouTube“内容转文字”里复制出来的格式（时间一行、文字一行）也可以。
 - 也可以放 `.srt` 或 `.vtt` 字幕文件，文件名写成 `标题 [视频编号].srt`。
 - 繁体会自动转成简体。
+
+## 批量取字幕（Windows）
+
+双击 `tools/get-subtitles.bat`。它用免费开源的 [yt-dlp](https://github.com/yt-dlp/yt-dlp) 只下载字幕，不下载视频，清单是附录 D 里有字幕但没取到的视频。完成后把 `subtitles` 文件夹里的 `.vtt` 放到这里，再运行 `npm run build`。清单变了就运行 `node tools/make-subtitle-tool.js` 重新生成。

@@ -6,11 +6,13 @@ const secs = t => t.split(":").reduce((a, b) => a * 60 + parseFloat(b.replace(",
 
 // 字幕合并成大约 200 字一段，每段记住开始的秒数
 function chunk(cues, size = 200) {
-  const out = []; let last = "";
+  const out = []; let last = [];
   for (const [t, raw] of cues) {
-    const text = raw.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
-    if (!text || text === last) continue;
-    last = text;
+    // 自动字幕会滚动显示，每条都重复上一行，只留新出现的行
+    const rows = raw.split("\n").map(x => x.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim()).filter(Boolean);
+    const text = rows.filter(x => !last.includes(x)).join(" ");
+    if (rows.length) last = rows;
+    if (!text) continue;
     const c = out[out.length - 1];
     if (c && c[1].length + text.length <= size) c[1] += " " + text; else out.push([Math.floor(t), text]);
   }
@@ -23,7 +25,7 @@ function parseSubs(name, body) {
   if (!m) throw new Error(`${name}：文件名里要有 [视频编号]`);
   const cues = body.replace(/\r/g, "").split(/\n\n+/).flatMap(b => {
     const l = b.split("\n"), i = l.findIndex(x => x.includes("-->"));
-    return i < 0 ? [] : [[secs(l[i].split("-->")[0].trim()), l.slice(i + 1).join(" ")]];
+    return i < 0 ? [] : [[secs(l[i].split("-->")[0].trim()), l.slice(i + 1).join("\n")]];
   });
   return [{ id: m[2], title: m[1].trim(), parts: chunk(cues) }];
 }
@@ -49,6 +51,10 @@ function parseText(name, body) {
 
 function build(files, simplify = s => s) {
   const all = new Map();
+  // 同一个视频有几种中文字幕时只用一种，简体优先
+  const lang = n => { const i = ["zh-hans", "zh-cn", "zh", "zh-hant", "zh-tw"].indexOf((n.match(/\.([\w-]+)\.(?:srt|vtt)$/i) || [])[1]?.toLowerCase()); return i < 0 ? 9 : i; };
+  const best = {}; for (const [n] of files) { const id = /\.(srt|vtt)$/i.test(n) && n.match(/\[([\w-]{11})\]/)?.[1]; if (id && (!best[id] || lang(n) < lang(best[id]))) best[id] = n; }
+  files = files.filter(([n]) => { const id = /\.(srt|vtt)$/i.test(n) && n.match(/\[([\w-]{11})\]/)?.[1]; return !id || best[id] === n; });
   for (const [name, body] of files)
     for (const v of (/\.(srt|vtt)$/i.test(name) ? parseSubs : parseText)(name, body)) {
       const old = all.get(v.id) || all.set(v.id, { id: v.id, title: simplify(v.title), parts: [] }).get(v.id);

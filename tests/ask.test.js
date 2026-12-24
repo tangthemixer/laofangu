@@ -28,6 +28,11 @@ test("整理视频资料：多个视频、繁转简、时间", () => {
   ]);
   assert.throws(() => build([["x.txt", "链接：没有\n标题：a"]]), /没有 YouTube 链接/);
 });
+test("自动字幕：去掉滚动重复，多种中文只用一种", () => {
+  const vtt = "WEBVTT\nKind: captions\n\n00:00:01.000 --> 00:00:03.000 align:start position:0%\n \n先<00:00:01.500><c>焯水</c>\n\n00:00:03.000 --> 00:00:03.010 align:start\n先焯水\n \n\n00:00:03.010 --> 00:00:05.000\n先焯水\n再<c>下锅</c>\n";
+  const lib = build([["甲 [AAAAAAAAAAA].zh-Hant.vtt", vtt.replace("焯水", "繁體")], ["甲 [AAAAAAAAAAA].zh-Hans.vtt", vtt]]);
+  assert.deepEqual(lib, [{ id: "AAAAAAAAAAA", title: "甲", parts: [[1, "先焯水 再下锅"]] }]);
+});
 test("能找到相关资料，包括字幕片段", () => {
   const ix = A.buildIndex(window.RECIPES, window.SKILLS, build([["a.txt", TXT]], t2s), window.NOTES);
   const got = (...q) => A.retrieve(ix, q), top = (...q) => got(...q).map(d => d.title);

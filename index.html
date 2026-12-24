@@ -3,59 +3,42 @@
 <head>
 <meta charset="utf-8">
 <title>老饭骨做饭技巧</title>
-<meta name="claude:search" content="中文做饭工具，有两个功能：像问 AI 一样随便问做饭问题，得到带用料、做法和视频链接的回答，还能追问；以及按食材或菜名搜索老饭骨菜谱（中英文都可以）。页面像一本摊开的厨师活页菜谱本。AI cooking assistant and recipe search that cites YouTube cooking videos.">
+<meta name="claude:search" content="中文做饭工具，有两个功能：像问 AI 一样随便问做饭问题，得到带用料、做法和视频链接的回答，还能追问；以及按食材或菜名搜索老饭骨菜谱（中英文都可以）。首页是一排可以左右翻看的菜谱录像带和一条年份时间线，米白底配钴蓝色。AI cooking assistant and recipe search that cites YouTube cooking videos.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#2b140d">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<meta name="theme-color" content="#e9e4da">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@900&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="binder" id="binder">
-  <section class="page left">
-    <div class="stay">
-      <div class="top">
-        <h1>老饭骨<br>做饭技巧</h1>
-        <figure class="photo" aria-hidden="true">
-          <svg class="clip" viewBox="0 0 90 74"><circle cx="45" cy="14" r="10" fill="none" stroke="#b9b4ad" stroke-width="6"/><path d="M36 22h18l6 26H30z" fill="#a39d95"/><path d="M36 22h9v26H30z" fill="#cfcac3"/><path d="M8 46h74l5 24H3z" fill="#77716a"/><path d="M8 46h74l1.500 7H6.500z" fill="#d8d4ce"/></svg>
-          <svg viewBox="0 0 300 250">
-            <rect width="300" height="250" fill="#341710"/><path d="M0 0h300v96H0z" fill="#47221a"/><path d="M0 92h300v7H0z" fill="#6d3a29"/>
-            <g fill="#6d3a29"><path d="M22 58h34v34H22z"/><path d="M66 46h26v46H66z"/><path d="M236 52h40v40h-40z"/></g><g fill="#c9563c"><path d="M26 50h26v8H26zM68 38h22v8H68z"/></g><path d="M240 62h32v14h-32z" fill="#f0c66b"/>
-            <g class="steam" fill="none" stroke="#f7e6cf" stroke-width="9" stroke-linecap="round"><path d="M112 108c-16-18 14-28 0-50"/><path d="M152 100c-16-20 16-32 0-58"/><path d="M190 108c-16-18 14-28 0-50"/></g>
-            <g class="fire"><path d="M92 236c-10-20 6-28 4-46 16 12 20 28 14 46z" fill="#2f7fd6"/><path d="M124 240c-14-24 6-36 6-56 18 16 24 36 14 56z" fill="#5ba8f0"/><path d="M160 240c-12-24 8-36 8-56 16 16 22 38 12 56z" fill="#5ba8f0"/><path d="M196 236c-8-20 6-28 6-46 14 12 18 30 10 46z" fill="#2f7fd6"/></g>
-            <path d="M244 142l54-22v16l-52 22z" fill="#8a4b2f"/><path d="M48 138c4 50 46 76 104 76s100-26 104-76z" fill="#17100e"/><path d="M62 160c14 30 48 44 90 44-50-2-84-24-90-44z" fill="#4a3a34"/>
-            <ellipse cx="152" cy="138" rx="104" ry="27" fill="#2b211e"/><ellipse cx="152" cy="141" rx="90" ry="21" fill="#8e2a17"/>
-            <g class="toss"><g fill="#e7a04a"><rect x="92" y="122" width="30" height="21" rx="7"/><rect x="138" y="116" width="32" height="22" rx="7"/><rect x="184" y="124" width="30" height="21" rx="7"/><rect x="116" y="137" width="30" height="20" rx="7"/><rect x="162" y="138" width="30" height="20" rx="7"/></g><g fill="#fbd08c"><rect x="96" y="124" width="20" height="6" rx="3"/><rect x="142" y="118" width="22" height="6" rx="3"/><rect x="188" y="126" width="20" height="6" rx="3"/><rect x="120" y="139" width="20" height="6" rx="3"/><rect x="166" y="140" width="20" height="6" rx="3"/></g><g fill="none" stroke-width="7" stroke-linecap="round"><path d="M124 128q8-7 14 0M202 150q9 2 12-6M88 148q8 6 16 2" stroke="#e23a22"/><path d="M174 128l9-6M150 156l10 2M108 118l8-4" stroke="#7fae3f"/></g></g>
-          </svg>
-        </figure>
-      </div>
-      <form id="form" role="search" class="note">
-        <label for="q" id="label">做饭的事，随便问</label>
-        <div class="field"><input id="q" type="search" autocomplete="off" enterkeyhint="search"><button id="go">提问</button></div>
-      </form>
-      <div class="row">
-        <div id="chips" class="chips"></div>
-        <svg class="veg" viewBox="0 0 200 250" aria-hidden="true">
-          <g fill="#fffdf6" stroke="#fffdf6" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"><path d="M126 38c30-10 60 8 60 40 0 30-24 46-54 46s-54-16-54-46c0-32 24-48 48-40z"/><path d="M106 34l22 8 26-10"/><path d="M20 240c0-50 8-90 30-140M44 240c0-60 6-90 34-126M20 240h24"/><path d="M142 158l10 24 26-4-18 20 14 24-26-8-16 22-4-28-26-6 24-14-6-26 20 16z"/></g>
-          <path d="M126 38c30-10 60 8 60 40 0 30-24 46-54 46s-54-16-54-46c0-32 24-48 48-40z" fill="#dc3322"/><path d="M80 90c8 24 28 34 52 34 30 0 54-16 54-46-14 28-66 42-106 12z" fill="#b3200f"/><path d="M92 62c4-10 12-14 20-14" stroke="#ff9d86" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M130 48l-26-14 22 6 4-18 6 18 22-6-20 14 8 14-14-8-14 10z" fill="#4d7d2c"/>
-          <g fill="none" stroke-linecap="round"><path d="M22 238c0-50 8-90 28-138" stroke="#5f9434" stroke-width="13"/><path d="M42 238c0-60 6-90 34-124" stroke="#7fae3f" stroke-width="12"/><path d="M22 238c0-20 1-34 4-48M42 238c0-20 0-34 3-48" stroke="#f6f3df" stroke-width="13"/><path d="M16 244l-4 5M24 246v5M40 246v5M48 244l4 5" stroke="#c9b68a" stroke-width="3"/><path d="M18 218h30" stroke="#d92a1c" stroke-width="6"/></g>
-          <path d="M142 158l10 24 26-4-18 20 14 24-26-8-16 22-4-28-26-6 24-14-6-26 20 16z" fill="#8a4526"/><path d="M144 172l2 20M168 184l-18 12M164 214l-16-14M136 224l4-22M114 204l22-4M126 176l14 16" stroke="#c98a4b" stroke-width="5" stroke-linecap="round"/><circle cx="143" cy="198" r="6" fill="#5b2a14"/>
-        </svg>
-      </div>
-      <button type="button" id="ai-open" class="tag">连接我的 AI</button>
-      <p class="fine">个人整理的学习工具，不是老饭骨官方网站。智能问答由 AI 生成，可能出错，具体用量和步骤以视频为准。<a href="https://www.youtube.com/@LaoFanGu" target="_blank" rel="noopener">老饭骨 YouTube 频道</a></p>
+<header>
+  <h1><a href="#ask">老饭骨<span></span>做饭技巧</a></h1>
+  <nav aria-label="功能"><a href="#ask" id="nav-ask">智能问答</a><a href="#recipes" id="nav-recipes">全部菜谱</a><button type="button" id="ai-open">连接我的 AI</button></nav>
+</header>
+<main>
+  <section class="hero" aria-label="菜谱录像带">
+    <p class="big a" aria-hidden="true">厨房</p><p class="big b" aria-hidden="true">的记忆</p>
+    <div class="stage" id="stage" tabindex="0" role="group" aria-label="录像带架，用左右方向键翻看，按回车看做法"></div>
+    <div class="floor" aria-hidden="true"></div>
+    <div class="now">
+      <button type="button" id="prev" aria-label="上一盘"><svg viewBox="0 0 40 16"><path d="M39 8H2M9 1L2 8l7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      <div aria-live="polite"><h2 id="tape-name"></h2><p id="tape-en"></p><p id="tape-meta"></p></div>
+      <button type="button" id="next" aria-label="下一盘"><svg viewBox="0 0 40 16"><path d="M1 8h37M31 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
     </div>
+    <p class="play" id="play"><a id="tape-video" target="_blank" rel="noopener"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.500 8v10l8-5z" fill="currentColor"/></svg>看视频</a><button type="button" id="tape-open">用料和做法</button></p>
+    <div class="line"><div class="ticks" id="ticks" aria-hidden="true"></div><i id="dot" aria-hidden="true"></i><input type="range" id="range" aria-label="按视频日期浏览"></div>
   </section>
-  <div class="rings" aria-hidden="true"></div>
-  <section class="page right">
-    <nav id="tabs" aria-label="活页夹分类"></nav>
-    <svg class="sticker chili" viewBox="0 0 120 120" aria-hidden="true"><g id="ch"><path d="M34 30c30-8 52 12 52 40 0 16-10 30-24 38 8-18 6-30-6-40-12-10-28-12-22-38z"/><path d="M36 32c-8-4-10-12-8-20"/></g><path d="M34 30c30-8 52 12 52 40 0 16-10 30-24 38 8-18 6-30-6-40-12-10-28-12-22-38z" fill="#d92a1c"/><path d="M46 36c18 0 30 14 30 32" fill="none" stroke="#ff8a73" stroke-width="5" stroke-linecap="round"/><path d="M30 34c4-10 14-10 20-4M36 32c-8-4-10-12-8-20" fill="none" stroke="#4d7d2c" stroke-width="8" stroke-linecap="round"/></svg>
-    <div class="paper">
-      <p id="count" role="status"></p>
-      <div id="results"></div>
-    </div>
+  <section class="ask">
+    <form id="form" role="search"><label for="q" id="label">做饭的事，随便问</label><div class="field"><input id="q" type="search" autocomplete="off" enterkeyhint="search"><button id="go">提问</button></div></form>
+    <div id="chips" class="chips"></div>
   </section>
-  <div class="leaf" id="leaf" aria-hidden="true"></div>
+  <section class="below">
+    <nav id="tabs" aria-label="菜谱分类"></nav>
+    <p id="count" role="status"></p>
+    <div id="results"></div>
+  </section>
 </main>
+<footer>个人整理的学习工具，不是老饭骨官方网站。智能问答由 AI 生成，可能出错，具体用量和步骤以视频为准。<a href="https://www.youtube.com/@LaoFanGu" target="_blank" rel="noopener">老饭骨 YouTube 频道</a></footer>
+<dialog id="tape" aria-labelledby="tape-title"><div id="tape-body"></div><button type="button" id="tape-close">放回架子</button></dialog>
 <dialog id="settings" aria-labelledby="ai-title">
   <form id="ai-form">
     <h2 id="ai-title">连接我的 <span class="lat">AI</span></h2>
@@ -77,6 +60,7 @@
 <script src="search.js"></script>
 <script src="ask.js"></script>
 <script src="ai.js"></script>
+<script src="shelf.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

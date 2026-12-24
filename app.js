@@ -43,8 +43,36 @@ ask: { label: "做饭的事，随便问", hint: "例如：肉丝怎么炒才嫩�
     const q = typed.recipes.trim(), found = searchRecipes(window.RECIPES, q).filter(r => q || !cat || r.cat === cat);
     $("count").textContent = !q ? `${cat || "一共"} ${found.length} 道菜` : found.length ? `“${q}”找到 ${found.length} 道菜` : `还没有收录“${q}”`;
     const page = found.slice(0, shown);
+    shelve(found, q ? found[0] : null);
     $("results").innerHTML = found.length ? grid(page.map(recipeCard).join("")) + (found.length > shown ? `<button type="button" class="plain wide" data-next>再看 ${Math.min(PAGE, found.length - shown)} 道（还有 ${found.length - shown} 道）</button>` : "") : `<div class="empty"><p>换一个食材试试，或者直接去频道里找。</p>${onChannel(q)}</div>`;
   }
+
+  // ---------- 录像带架 ----------
+  const ALL = window.RECIPES.filter(r => r.versions[0].full);
+  let shelf = null, shelved = null;
+  function shelve(list, first) { const key = list.map(r => r.name).join(); if (shelf && key !== shelved) { shelved = key; shelf.show(list, first); } }
+  function openTape(r) {
+    $("tape-body").innerHTML = recipeCard(r);
+    $("tape-body").querySelector("h2").id = "tape-title";
+    $("tape-body").querySelector("details:not(.more)")?.setAttribute("open", "");
+    $("tape").showModal(); $("tape").scrollTop = 0;
+  }
+  shelf = window.SHELF.create({
+    stage: $("stage"), range: $("range"), dot: $("dot"), onOpen: openTape,
+    onChange(r, i, n) {
+      $("play").hidden = !r;
+      $("tape-name").textContent = r ? r.name : "没有找到带子"; $("tape-en").textContent = r ? r.en || "" : "";
+      $("tape-meta").textContent = r ? `${r.versions[0].date.replaceAll("-", ".")} — ${r.cat}${r.versions.length > 1 ? ` — ${r.versions.length} 个版本` : ""}` : "换个词试试";
+      $("prev").disabled = !r || !i; $("next").disabled = !r || i === n - 1;
+      if (r) $("tape-video").href = videoUrl([r.versions[0].id]);
+    },
+  });
+  { const [a, b] = window.SHELF.YEARS; $("ticks").innerHTML = Array.from({ length: (b - a) * 4 + 1 }, (_, i) => `<span${i % 4 ? "" : ` class="y"`} style="left:${i / (b - a) / 4 * 100}%">${i % 4 ? "" : a + i / 4}</span>`).join(""); }
+  $("prev").addEventListener("click", () => shelf.step(-1));
+  $("next").addEventListener("click", () => shelf.step(1));
+  $("tape-open").addEventListener("click", () => openTape(shelf.current()));
+  $("tape-close").addEventListener("click", () => $("tape").close());
+  $("tape").addEventListener("click", e => { if (e.target === $("tape")) $("tape").close(); });
 
   // ---------- 智能问答 ----------
   // talk.items：[{q, text, state: "busy" | "done" | "stopped" | "plain", note}]；turns：发给 AI 的对话；sources：来源表
@@ -102,6 +130,7 @@ ask: { label: "做饭的事，随便问", hint: "例如：肉丝怎么炒才嫩�
   }
 
   function renderTalk() {
+    shelve(ALL, window.RECIPES.find(r => r.name === "宫保鸡丁"));
     if (!talk.items.length) {
       $("count").textContent = "常见的做饭技巧";
       $("results").innerHTML = grid(window.SKILLS.map(s => skillCard(s)).join(""));
@@ -159,20 +188,16 @@ ask: { label: "做饭的事，随便问", hint: "例如：肉丝怎么炒才嫩�
     const tab = now(), v = VIEWS[(view = tab[0] === "ask" ? "ask" : "recipes")];
     cat = tab[2] || null;
     if (cat) typed.recipes = "";
-    $("tabs").innerHTML = TABS.map(t => `<a href="#${t[0]}"${t === tab ? ' aria-current="page"' : ""}>${t[1]}</a>`).join("");
-    const on = $("tabs").querySelector("[aria-current]"); $("tabs").scrollLeft = on.offsetLeft - 60;
+    for (const v of ["ask", "recipes"]) v === view ? $("nav-" + v).setAttribute("aria-current", "page") : $("nav-" + v).removeAttribute("aria-current");
+    $("tabs").hidden = view === "ask";
+    $("tabs").innerHTML = TABS.slice(1).map(t => `<a href="#${t[0]}"${t === tab ? ' aria-current="page"' : ""}>${t[1]}</a>`).join("");
+    const on = $("tabs").querySelector("[aria-current]"); if (on) $("tabs").scrollLeft = on.offsetLeft - 60;
     $("label").textContent = v.label; $("q").placeholder = v.hint; $("go").textContent = v.go; $("q").value = typed[view];
     $("chips").innerHTML = v.chips.map(c => `<button type="button">${esc(c)}</button>`).join("");
     render();
   }
 
-  // 翻页：一张活页从右翻到左。系统设置了“减少动态效果”就不翻
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
-  function turn(cls) {
-    if (calm.matches) return;
-    const l = $("leaf"); l.className = "leaf"; void l.offsetWidth; l.className = "leaf " + cls;
-  }
-  $("leaf").addEventListener("animationend", () => ($("leaf").className = "leaf"));
 
   // 在某个分类里开始搜索时，改为搜全部菜谱
   const toAll = () => { if (cat) { const q = typed.recipes; history.replaceState(null, "", "#recipes"); cat = null; show(); typed.recipes = q; } };
@@ -190,7 +215,7 @@ ask: { label: "做饭的事，随便问", hint: "例如：肉丝怎么炒才嫩�
     try { await navigator.clipboard.writeText(promptFor(talk.items[+b.dataset.copy].q)); b.textContent = "已复制，去粘贴给你的 AI"; }
     catch { b.textContent = "浏览器不允许复制"; }
   });
-  addEventListener("hashchange", () => { show(); turn("turn"); if ($("tabs").getBoundingClientRect().top < 0) reveal($("tabs")); });
+  addEventListener("hashchange", () => { show();  });
 
   // ---------- AI 设置 ----------
   const dlg = $("settings"), say = (t, bad) => { $("ai-msg").textContent = t; $("ai-msg").classList.toggle("bad", !!bad); };
@@ -248,7 +273,6 @@ ask: { label: "做饭的事，随便问", hint: "例如：肉丝怎么炒才嫩�
     Object.assign(typed, d?.typed);
     if (d?.talk?.items) { talk = d.talk; for (const it of talk.items) if (it.state === "busy") { it.state = "stopped"; it.note = "页面更新了，请再问一次。"; } }
     show();
-    if (!d) turn("open");
   };
   hot?.snapshot?.(() => ({ typed, talk }));
   hot?.ready ? hot.ready(start) : start(hot?.data);
